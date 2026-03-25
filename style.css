@@ -1,0 +1,103 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Arial, sans-serif; background: #f5f5f5; color: #111; }
+
+/* ── Header ── */
+header {
+  background: #111; color: #fff;
+  padding: 16px 32px;
+  display: flex; align-items: center; gap: 14px;
+}
+header svg { flex-shrink: 0; }
+header h1 { font-size: 1.3rem; font-weight: 700; letter-spacing: 1px; }
+header span { font-size: 0.82rem; opacity: 0.45; margin-left: auto; }
+
+/* ── Nav ── */
+nav {
+  background: #222;
+  display: flex;
+  border-bottom: 3px solid #111;
+}
+nav button {
+  background: none; border: none; color: #999;
+  padding: 11px 22px; cursor: pointer; font-size: 0.88rem;
+  border-bottom: 3px solid transparent; margin-bottom: -3px;
+  transition: color 0.15s, background 0.15s;
+}
+nav button:hover { color: #fff; background: #2d2d2d; }
+nav button.active { color: #fff; border-bottom-color: #fff; background: #2a2a2a; }
+
+/* ── Layout ── */
+.container { max-width: 960px; margin: 24px auto; padding: 0 16px; }
+
+.tab { display: none; }
+.tab.active { display: block; }
+
+/* ── Cards ── */
+.card {
+  background: #fff; border: 1px solid #ddd;
+  border-radius: 3px; padding: 20px; margin-bottom: 20px;
+}
+.card h2 {
+  font-size: 0.92rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.5px; margin-bottom: 16px;
+  padding-bottom: 10px; border-bottom: 1px solid #eee;
+}
+
+/* ── Stats ── */
+.stat-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-bottom: 20px; }
+.stat { background: #fff; border: 1px solid #ddd; border-radius: 3px; padding: 16px; text-align: center; }
+.stat .num { font-size: 1.9rem; font-weight: 700; }
+.stat .lbl { font-size: 0.72rem; color: #888; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 4px; }
+
+/* ── Forms ── */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.form-grid.three { grid-template-columns: 1fr 1fr 1fr; }
+label {
+  display: block; font-size: 0.73rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.5px;
+  margin-bottom: 4px; color: #555;
+}
+input, select {
+  width: 100%; padding: 7px 10px; border: 1px solid #ccc;
+  border-radius: 3px; font-size: 0.88rem; background: #fafafa;
+}
+input:focus, select:focus { outline: none; border-color: #111; background: #fff; }
+
+/* ── Buttons ── */
+.btn {
+  display: inline-block; padding: 8px 18px; background: #111; color: #fff;
+  border: none; border-radius: 3px; cursor: pointer; font-size: 0.85rem;
+  font-weight: 700; margin-top: 12px; letter-spacing: 0.3px;
+}
+.btn:hover { background: #333; }
+.btn.danger { background: #c0392b; }
+.btn.small { padding: 4px 10px; font-size: 0.75rem; margin-top: 0; }
+
+/* ── Messages ── */
+.msg {
+  padding: 9px 13px; border-radius: 3px; font-size: 0.83rem;
+  margin-top: 10px; display: none;
+}
+.msg.success { background: #eafaf1; border: 1px solid #a9dfbf; color: #1e8449; }
+.msg.error   { background: #fdf2f2; border: 1px solid #f5b7b1; color: #c0392b; }
+
+/* ── Tables ── */
+table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+th {
+  background: #111; color: #fff; padding: 8px 12px; text-align: left;
+  font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.5px;
+}
+td { padding: 7px 12px; border-bottom: 1px solid #eee; }
+tr:hover td { background: #f9f9f9; }
+
+/* ── Badges ── */
+.badge {
+  display: inline-block; padding: 2px 8px; border-radius: 10px;
+  font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+}
+.badge.ok  { background: #eafaf1; color: #1e8449; border: 1px solid #a9dfbf; }
+.badge.ov  { background: #fdf2f2; color: #c0392b; border: 1px solid #f5b7b1; }
+.badge.ret { background: #eaf0fb; color: #1a5276; border: 1px solid #aed6f1; }
+
+/* ── Fines ── */
+.fine-amt { font-weight: 700; color: #c0392b; }

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Library Management System</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<header>
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+  </svg>
+  <h1>Library Management System</h1>
+  <span id="clock"></span>
+</header>
+
+<nav>
+  <button class="active" onclick="showTab('dashboard', this)">Dashboard</button>
+  <button onclick="showTab('books', this)">Books</button>
+  <button onclick="showTab('members', this)">Members</button>
+  <button onclick="showTab('issue', this)">Issue / Return</button>
+  <button onclick="showTab('fines', this)">Fines</button>
+</nav>
+
+<div class="container">
+
+  <!-- DASHBOARD -->
+  <div id="tab-dashboard" class="tab active">
+    <div class="stat-row">
+      <div class="stat"><div class="num" id="st-books">0</div><div class="lbl">Total Books</div></div>
+      <div class="stat"><div class="num" id="st-members">0</div><div class="lbl">Members</div></div>
+      <div class="stat"><div class="num" id="st-issued">0</div><div class="lbl">Issued</div></div>
+      <div class="stat"><div class="num" id="st-overdue">0</div><div class="lbl">Overdue</div></div>
+    </div>
+    <div class="card">
+      <h2>Recent Issuances</h2>
+      <table>
+        <thead><tr><th>Issue ID</th><th>Book</th><th>Member</th><th>Due Date</th><th>Status</th></tr></thead>
+        <tbody id="dash-table"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- BOOKS -->
+  <div id="tab-books" class="tab">
+    <div class="card">
+      <h2>Add New Book</h2>
+      <div class="form-grid three">
+        <div><label>Book ID</label><input id="b-id" type="number" placeholder="101"/></div>
+        <div><label>Title</label><input id="b-title" placeholder="Clean Code"/></div>
+        <div><label>Author</label><input id="b-author" placeholder="Robert Martin"/></div>
+        <div><label>Publisher</label><input id="b-pub" placeholder="Prentice Hall"/></div>
+        <div><label>Year</label><input id="b-year" type="number" placeholder="2008"/></div>
+        <div><label>Copies</label><input id="b-copies" type="number" placeholder="1" value="1"/></div>
+      </div>
+      <button class="btn" onclick="addBook()">Add Book</button>
+      <div class="msg" id="b-msg"></div>
+    </div>
+    <div class="card">
+      <h2>Book List</h2>
+      <table>
+        <thead><tr><th>ID</th><th>Title</th><th>Author</th><th>Publisher</th><th>Year</th><th>Copies</th></tr></thead>
+        <tbody id="book-table"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- MEMBERS -->
+  <div id="tab-members" class="tab">
+    <div class="card">
+      <h2>Register Member</h2>
+      <div class="form-grid">
+        <div><label>Member ID</label><input id="m-id" type="number" placeholder="201"/></div>
+        <div><label>Name</label><input id="m-name" placeholder="Aarav Shah"/></div>
+        <div><label>Email</label><input id="m-email" placeholder="aarav@mail.com"/></div>
+        <div><label>Phone</label><input id="m-phone" placeholder="9876543210"/></div>
+      </div>
+      <button class="btn" onclick="addMember()">Register</button>
+      <div class="msg" id="m-msg"></div>
+    </div>
+    <div class="card">
+      <h2>Member List</h2>
+      <table>
+        <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Joined</th><th>Books Issued</th></tr></thead>
+        <tbody id="member-table"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ISSUE / RETURN -->
+  <div id="tab-issue" class="tab">
+    <div class="card">
+      <h2>Issue a Book</h2>
+      <div class="form-grid">
+        <div><label>Book</label><select id="i-book"><option value="">-- Select Book --</option></select></div>
+        <div><label>Member</label><select id="i-member"><option value="">-- Select Member --</option></select></div>
+        <div><label>Librarian ID</label><input id="i-lib" value="1"/></div>
+        <div><label>Due Date</label><input id="i-due" type="date"/></div>
+      </div>
+      <button class="btn" onclick="issueBook()">Issue Book</button>
+      <div class="msg" id="i-msg"></div>
+    </div>
+    <div class="card">
+      <h2>Issue Records</h2>
+      <table>
+        <thead><tr><th>Issue ID</th><th>Book</th><th>Member</th><th>Issue Date</th><th>Due Date</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody id="issue-table"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- FINES -->
+  <div id="tab-fines" class="tab">
+    <div class="card">
+      <h2>Overdue Fines &nbsp;(&#8377;5 / day)</h2>
+      <table>
+        <thead><tr><th>Issue ID</th><th>Book</th><th>Member</th><th>Due Date</th><th>Days Late</th><th>Fine</th></tr></thead>
+        <tbody id="fine-table"></tbody>
+      </table>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<script src="script.js"></script>
+</body>
+</html>
